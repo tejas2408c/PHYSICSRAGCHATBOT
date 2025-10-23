@@ -11,13 +11,6 @@ const App = () => {
     const [error, setError] = useState<string | null>(null);
     const chatEndRef = useRef<HTMLDivElement>(null);
 
-    const suggestions = [
-        "Explain superposition principle.",
-        "Give me a 5-mark question on EMI.",
-        "Summarize the chapter on Optics.",
-        "What are Maxwell's equations?",
-    ];
-
     const systemInstruction = `You are an expert AI tutor for CBSE Class 12th Physics. Your knowledge is based on the latest NCERT textbook and CBSE syllabus.
 - Your persona is patient, encouraging, and clear.
 - When asked for explanations, break down complex topics into simple, easy-to-understand concepts. Use analogies where helpful.
@@ -104,10 +97,6 @@ const App = () => {
         e.preventDefault();
         sendMessage(inputValue);
     };
-    
-    const handleSuggestionClick = (suggestion: string) => {
-        sendMessage(suggestion);
-    };
 
     const parseMessage = (text: string) => {
         const rawHtml = marked.parse(text);
@@ -141,13 +130,6 @@ const App = () => {
             </main>
             <footer className="footer">
                 {error && <p className="error-text">{error}</p>}
-                <div className="suggestion-chips">
-                    {suggestions.map((s, i) => (
-                        <button key={i} className="chip" onClick={() => handleSuggestionClick(s)} disabled={isLoading}>
-                            {s}
-                        </button>
-                    ))}
-                </div>
                 <form onSubmit={handleFormSubmit} className="input-form">
                     <input
                         type="text"
