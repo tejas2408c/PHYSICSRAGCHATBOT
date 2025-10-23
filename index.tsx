@@ -115,50 +115,50 @@ const App = () => {
     };
 
     return (
-        <div style={styles.container}>
-            <header style={styles.header}>
-                <h1 style={styles.title}>CBSE 12th Physics AI Tutor</h1>
-                <p style={styles.subtitle}>Powered by Gemini</p>
+        <div className="container">
+            <header className="header">
+                <h1 className="title">CBSE 12th Physics AI Tutor</h1>
+                <p className="subtitle">Physics Chatbot</p>
             </header>
-            <main style={styles.chatWindow}>
+            <main className="chat-window">
                 {messages.map((msg, index) => (
-                    <div key={index} style={{...styles.message, ...(msg.role === 'user' ? styles.userMessage : styles.modelMessage)}}>
-                       <div style={styles.avatar}>
+                    <div key={index} className={`message ${msg.role === 'user' ? 'user-message' : 'model-message'}`}>
+                       <div className="avatar">
                          {msg.role === 'user' ? '🧑‍🎓' : '🤖'}
                        </div>
-                       <div className="message-content" style={msg.role === 'user' ? styles.userMessageContent : styles.modelMessageContent} dangerouslySetInnerHTML={parseMessage(msg.parts)}></div>
+                       <div className={`message-content ${msg.role === 'user' ? 'user-message-content' : 'model-message-content'}`} dangerouslySetInnerHTML={parseMessage(msg.parts)}></div>
                     </div>
                 ))}
                  {isLoading && messages[messages.length - 1]?.role === 'user' && (
-                    <div style={{...styles.message, ...styles.modelMessage}}>
-                         <div style={styles.avatar}>🤖</div>
-                         <div style={styles.typingIndicator} className="typing-indicator">
+                    <div className="message model-message">
+                         <div className="avatar">🤖</div>
+                         <div className="typing-indicator">
                              <span></span><span></span><span></span>
                          </div>
                     </div>
                 )}
                 <div ref={chatEndRef} />
             </main>
-            <footer style={styles.footer}>
-                {error && <p style={styles.errorText}>{error}</p>}
-                <div style={styles.suggestionChips}>
+            <footer className="footer">
+                {error && <p className="error-text">{error}</p>}
+                <div className="suggestion-chips">
                     {suggestions.map((s, i) => (
-                        <button key={i} style={styles.chip} className="chip" onClick={() => handleSuggestionClick(s)} disabled={isLoading}>
+                        <button key={i} className="chip" onClick={() => handleSuggestionClick(s)} disabled={isLoading}>
                             {s}
                         </button>
                     ))}
                 </div>
-                <form onSubmit={handleFormSubmit} style={styles.inputForm}>
+                <form onSubmit={handleFormSubmit} className="input-form">
                     <input
                         type="text"
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
                         placeholder="Ask a physics question..."
-                        style={styles.input}
+                        className="input"
                         disabled={isLoading}
                         aria-label="Chat input"
                     />
-                    <button type="submit" style={styles.sendButton} disabled={isLoading} aria-label="Send message">
+                    <button type="submit" className="send-button" disabled={isLoading} aria-label="Send message">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </button>
                 </form>
@@ -166,207 +166,6 @@ const App = () => {
         </div>
     );
 };
-
-const styles: { [key: string]: React.CSSProperties } = {
-    container: {
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100vh',
-        backgroundColor: 'var(--background-color)',
-    },
-    header: {
-        padding: '1rem 1.5rem',
-        borderBottom: '1px solid var(--border-color)',
-        backgroundColor: 'var(--surface-color)',
-        textAlign: 'center',
-    },
-    title: {
-        fontSize: '1.5rem',
-        fontWeight: 700,
-        color: 'var(--text-primary-color)',
-        margin: 0,
-    },
-    subtitle: {
-        fontSize: '0.875rem',
-        color: 'var(--secondary-color)',
-        margin: '0.25rem 0 0 0',
-    },
-    chatWindow: {
-        flex: 1,
-        overflowY: 'auto',
-        padding: '1.5rem',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '1rem',
-    },
-    message: {
-        display: 'flex',
-        gap: '0.75rem',
-        maxWidth: '80%',
-        alignItems: 'flex-start',
-    },
-    userMessage: {
-        alignSelf: 'flex-end',
-        flexDirection: 'row-reverse',
-    },
-    modelMessage: {
-        alignSelf: 'flex-start',
-    },
-    avatar: {
-        fontSize: '1.5rem',
-        paddingTop: '0.5rem',
-    },
-    messageContent: {
-        padding: '0.75rem 1rem',
-        borderRadius: '12px',
-        lineHeight: '1.5',
-    },
-    userMessageContent: {
-        padding: '0.75rem 1rem',
-        borderRadius: '12px',
-        lineHeight: '1.5',
-        backgroundColor: 'var(--primary-variant-color)',
-        color: '#fff',
-        borderTopRightRadius: '4px',
-    },
-    modelMessageContent: {
-        padding: '0.75rem 1rem',
-        borderRadius: '12px',
-        lineHeight: '1.5',
-        backgroundColor: 'var(--surface-color)',
-        color: 'var(--text-primary-color)',
-        borderTopLeftRadius: '4px',
-    },
-    footer: {
-        padding: '1rem 1.5rem',
-        borderTop: '1px solid var(--border-color)',
-        backgroundColor: 'rgba(18, 18, 18, 0.8)',
-        backdropFilter: 'blur(10px)',
-    },
-    suggestionChips: {
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: '0.5rem',
-        marginBottom: '1rem',
-        justifyContent: 'center',
-    },
-    chip: {
-        padding: '0.5rem 1rem',
-        borderRadius: '16px',
-        border: '1px solid var(--secondary-color)',
-        backgroundColor: 'transparent',
-        color: 'var(--secondary-color)',
-        cursor: 'pointer',
-        fontSize: '0.875rem',
-        transition: 'background-color 0.2s, color 0.2s',
-    },
-    inputForm: {
-        display: 'flex',
-        gap: '0.75rem',
-        alignItems: 'center',
-    },
-    input: {
-        flex: 1,
-        padding: '0.75rem 1rem',
-        borderRadius: '8px',
-        border: '1px solid var(--border-color)',
-        backgroundColor: 'var(--surface-color)',
-        color: 'var(--text-primary-color)',
-        fontSize: '1rem',
-    },
-    sendButton: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: '48px',
-        height: '48px',
-        borderRadius: '50%',
-        border: 'none',
-        backgroundColor: 'var(--secondary-color)',
-        color: 'var(--background-color)',
-        cursor: 'pointer',
-        transition: 'opacity 0.2s',
-    },
-    errorText: {
-      color: 'var(--error-color)',
-      textAlign: 'center',
-      marginBottom: '0.5rem',
-    },
-    typingIndicator: {
-        display: 'flex',
-        alignItems: 'center',
-        padding: '0.75rem 1rem',
-        backgroundColor: 'var(--surface-color)',
-        borderRadius: '12px',
-        borderTopLeftRadius: '4px',
-    },
-};
-
-// CSS for animations and dynamic styles
-const styleSheet = document.createElement("style");
-styleSheet.type = "text/css";
-styleSheet.innerText = `
-.chip:hover {
-    background-color: var(--secondary-color);
-    color: var(--background-color);
-}
-input:focus {
-    outline: none;
-    border-color: var(--secondary-color);
-}
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-@keyframes blink {
-    50% { opacity: 0.5; }
-}
-.typing-indicator span {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--text-secondary-color);
-    margin: 0 2px;
-    animation: blink 1.4s infinite both;
-}
-.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
-.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
-
-/* Styles for rendered markdown */
-.message-content pre {
-  background-color: rgba(0,0,0,0.3);
-  padding: 1rem;
-  border-radius: 8px;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  font-family: 'Courier New', Courier, monospace;
-}
-.message-content code:not(pre > code) {
-  background-color: rgba(0,0,0,0.3);
-  padding: 0.2em 0.4em;
-  margin: 0;
-  font-size: 85%;
-  border-radius: 6px;
-  font-family: 'Courier New', Courier, monospace;
-}
- .message-content p {
-  margin-bottom: 0.5rem;
- }
- .message-content p:last-child {
-  margin-bottom: 0;
- }
- .message-content ul, .message-content ol {
-  padding-left: 1.5rem;
-  margin-bottom: 0.5rem;
- }
- .message-content li {
-  margin-bottom: 0.25rem;
- }
-`;
-document.head.appendChild(styleSheet);
-
 
 const root = createRoot(document.getElementById('root')!);
 root.render(<App />);
