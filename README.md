@@ -1,5 +1,24 @@
+# CBSE 12th Physics AI Tutor
+
+An interactive AI-powered chatbot designed to help CBSE Class 12 students with their physics studies. Built with React, TypeScript, and powered by the Google Gemini API.
+
+## ✨ Features
+
+- **Interactive Chat:** Get instant answers and explanations for any physics concept.
+- **Collapsible Sidebar:** Easy navigation through chapters and chat history.
+- **Chapter Quick-Start:** Select a chapter from the sidebar to start a conversation about it.
+- **Chat History:** Review your previous questions within the current session.
+- **Expert Knowledge:** Based on the latest NCERT textbook and CBSE syllabus.
+- **Sample Questions:** Ask for practice questions based on CBSE marking schemes.
+- **Streaming Responses:** Real-time, word-by-word answers from the AI.
+- **Dark Mode UI:** A sleek and modern user interface that's easy on the eyes.
+
+## 🚀 Getting Started
+
+Follow these instructions to get the project running on your local machine.
+
 ### Prerequisites
-Physics chatbot 
+
 You need a modern web browser like Google Chrome, Firefox, or Safari.
 
 ### Installation & Setup
@@ -28,6 +47,9 @@ You need a modern web browser like Google Chrome, Firefox, or Safari.
 
 - **Frontend:** React, TypeScript
 - **AI Model:** Google Gemini API (`@google/genai`)
-- **Styling:** Inline CSS-in-JS & CSS variables
+- **Styling:** Inline CSS & CSS variables
 - **Markdown Parsing:** `marked`
 
+---
+
+_This project is intended for educational purposes._
